@@ -1,212 +1,279 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David's Programming Solutions</title>
+<title>Michelle's Christmas Algebra Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6fa;--card:#fff;--ink:#1d2433;--muted:#5d6678;--accent:#4f46e5;--accent2:#e0e7ff;--line:#e3e6ee;--ok:#15803d;--bad:#b91c1c;--con:#0f1420;--conink:#d7e0f5}
+:root{
+  --green:#0b4d2e; --green2:#146c43; --red:#c0182b; --red2:#e23a4b;
+  --gold:#f5c542; --cream:#fffaf0; --ink:#23302a; --snow:#ffffff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:32px 20px}
-header .w,main{max-width:900px;margin:0 auto}
-header h1{margin:0 0 6px;font-size:1.7rem}
-header p{margin:0;opacity:.9}
-nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
-nav .w{max-width:900px;margin:0 auto;display:flex;gap:6px;padding:10px 20px;overflow-x:auto}
-nav button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--accent2);color:var(--accent)}
-main{padding:24px 20px 60px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
-h2{margin:0 0 10px;font-size:1.3rem}
-h3{margin:0 0 10px;font-size:1.02rem}
-.ex{display:inline-block;background:var(--bg);border-radius:8px;padding:3px 10px;margin:2px 4px 2px 0;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fafbff}
-summary{cursor:pointer;font-weight:600;color:var(--accent)}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:8px;font:inherit;cursor:pointer}
-.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-pre{margin:0;background:var(--con);color:var(--conink);padding:16px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.5}
-.copy{margin-top:8px;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-input[type=text]{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.run{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
-.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-.console{background:var(--con);color:var(--conink);border-radius:10px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;white-space:pre-wrap;margin-top:10px}
-.console .in{color:#7dd3fc}.console .out{color:#86efac}
-.console .t{color:#8b97b5;display:block;margin-bottom:8px;font-size:.8rem}
-.note{color:var(--muted);font-size:.9rem}
-.steps li{margin:4px 0}
-.hint{color:#b45309}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+  background:radial-gradient(1200px 700px at 50% -10%, #1d8a58 0%, var(--green) 55%, #072f1c 100%) fixed;
+  min-height:100vh; padding-bottom:60px;
+}
+canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;display:flex;justify-content:space-around;pointer-events:none;
+  background:linear-gradient(#0000 0 0)}
+.lights::before{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:#0a2a1a}
+.bulb{width:14px;height:20px;border-radius:50% 50% 55% 55%;margin-top:12px;position:relative;animation:glow 2s infinite ease-in-out}
+.bulb::before{content:"";position:absolute;top:-6px;left:3px;width:8px;height:7px;background:#222;border-radius:2px}
+.bulb:nth-child(4n+1){background:#ff3b4e;box-shadow:0 0 14px 4px #ff3b4e99}
+.bulb:nth-child(4n+2){background:#ffd43b;box-shadow:0 0 14px 4px #ffd43b99;animation-delay:.5s}
+.bulb:nth-child(4n+3){background:#4ade80;box-shadow:0 0 14px 4px #4ade8099;animation-delay:1s}
+.bulb:nth-child(4n){background:#60a5fa;box-shadow:0 0 14px 4px #60a5fa99;animation-delay:1.5s}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+.wrap{position:relative;z-index:3;max-width:820px;margin:0 auto;padding:74px 18px 20px}
+h1,h2{font-family:'Mountains of Christmas',cursive;margin:0}
+.card{background:var(--cream);border-radius:24px;padding:28px;box-shadow:0 14px 40px #0006, inset 0 0 0 4px #fff;border:4px solid var(--gold);position:relative}
+.hero{text-align:center}
+.hero .tree{font-size:70px;line-height:1;animation:bob 3s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.hero h1{font-size:clamp(38px,8vw,60px);color:var(--red);margin:8px 0 4px;text-shadow:2px 2px 0 var(--gold)}
+.hero p{font-size:18px;margin:6px 0 18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 24px}
+.chip{background:#fff;border:2px dashed var(--green2);color:var(--green);padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.btn{font-family:inherit;font-weight:800;font-size:19px;border:none;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,var(--red2),var(--red));padding:14px 32px;border-radius:999px;
+  box-shadow:0 5px 0 #7d0e1b,0 10px 18px #0004;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d0e1b}
+.btn.green{background:linear-gradient(180deg,#22a06b,var(--green2));box-shadow:0 5px 0 #08432a,0 10px 18px #0004}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-weight:800;color:var(--green)}
+.sec{background:var(--green2);color:#fff;padding:5px 14px;border-radius:999px;font-size:14px}
+.candy{height:18px;border-radius:999px;background:#fff;border:2px solid var(--red);overflow:hidden;margin-bottom:22px}
+.candy>i{display:block;height:100%;width:0;transition:width .4s;
+  background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px)}
+.qnum{font-family:'Mountains of Christmas';font-size:26px;color:var(--red)}
+.q{font-size:clamp(21px,4.4vw,28px);font-weight:800;line-height:1.35;margin:6px 0 20px;word-break:break-word}
+.opts{display:grid;gap:12px}
+.opt{font-family:inherit;text-align:left;background:#fff;border:3px solid #d9e6dd;border-radius:16px;padding:14px 16px;font-size:20px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s}
+.opt:hover:not([disabled]){border-color:var(--green2);transform:translateX(4px)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font-size:16px}
+.opt.right{background:#e3f8ea;border-color:#22a06b}
+.opt.wrong{background:#fde8ea;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.fill{display:flex;gap:10px;flex-wrap:wrap}
+.fill input{flex:1;min-width:150px;font-family:inherit;font-size:24px;font-weight:800;padding:12px 16px;border-radius:16px;border:3px solid #d9e6dd;background:#fff;color:var(--ink)}
+.fill input:focus{outline:none;border-color:var(--green2)}
+.fill input.right{background:#e3f8ea;border-color:#22a06b}
+.fill input.wrong{background:#fde8ea;border-color:var(--red)}
+.hint{font-size:14px;color:#6b7a70;margin-top:8px}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;font-size:17px;line-height:1.5;display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb.good{background:#e3f8ea;border-left:8px solid #22a06b}
+.fb.bad{background:#fde8ea;border-left:8px solid var(--red)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.fb b{font-size:19px}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+.score{text-align:center}
+.score .big{font-size:84px;line-height:1}
+.score h2{font-size:44px;color:var(--red)}
+.pct{font-size:48px;font-weight:800;color:var(--green2);margin:6px 0}
+.stars{font-size:38px;letter-spacing:4px;margin:8px 0}
+.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
+.bd{background:#fff;border:2px solid var(--green2);border-radius:16px;padding:12px}
+.bd b{display:block;font-size:26px;color:var(--red)}
+.review{text-align:left;margin-top:20px}
+.review h3{font-family:'Mountains of Christmas';font-size:28px;color:var(--green);margin:0 0 10px}
+.rv{background:#fff;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:16px}
+.rv small{display:block;color:#5d6d63;margin-top:4px}
+.hidden{display:none}
+@media(max-width:520px){.card{padding:20px 16px}.opt{font-size:18px}}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Programming Solutions for David</h1><p>Questions 1 to 3: code, explanations, hints and a live tester for each test value.</p></div></header>
-<nav><div class="w" id="nav"></div></nav>
-<main id="main"></main>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+
+<div class="wrap">
+  <!-- START -->
+  <div class="card hero" id="start">
+    <div class="tree">🎄</div>
+    <h1>Michelle's Christmas Algebra Quiz</h1>
+    <p>Help Santa balance his equations before Christmas Eve! 🎅</p>
+    <div class="chips">
+      <span class="chip">🎁 Finding x</span>
+      <span class="chip">⭐ Equivalent Expressions</span>
+      <span class="chip">🔔 Equivalent Equations</span>
+    </div>
+    <p><b>50 questions</b> · pick the answer or fill in the gap · explanations after every question</p>
+    <button class="btn" id="startBtn">Start the Quiz 🎅</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="quiz">
+    <div class="top"><span class="sec" id="secName"></span><span id="scoreLive">⭐ 0</span></div>
+    <div class="candy"><i id="bar"></i></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="q" id="qtext"></div>
+    <div id="answerArea"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nav"><button class="btn green" id="nextBtn" disabled>Next 🎁</button></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card score hidden" id="result"></div>
+</div>
 
 <script>
-const Q=[
-{
- id:1,title:"Question 1: Summing a number's digits",
- task:"Write a program which asks the user for a number, then returns the sum of the absolute value of each of the number's decimal digits.",
- examples:["10 → 1","99 → 18","-32 → 5"],
- tests:["123","-54"],
- hints:[
-  ["Hint 1: Absolute","The absolute value ignores the sign, so -32 becomes 32. In C# use Math.Abs(number). In Python use abs(number). Do this first, before touching the digits."],
-  ["Hint 2: Remainder and division","number % 10 gives the last digit (123 % 10 = 3). number / 10 (integer division) removes it (123 → 12). Repeat in a while loop until the number reaches 0, adding each last digit to a running total."]
- ],
- how:["Read the number from the user.","Take its absolute value so negatives become positive.","While the number is greater than 0: add number % 10 to the sum, then do number = number / 10.","Print the sum."],
- cs:`using System;
+/* ---------- QUESTIONS ----------
+ mc: opts[0] is the correct answer (shuffled when shown)
+ fill: ans = list of accepted answers */
+const SEC = {A:"🎁 Finding x", B:"⭐ Equivalent Expressions", C:"🔔 Equivalent Equations"};
+const Q = [
+/* ===== A: FINDING x ===== */
+{s:'A',t:'mc',q:'Solve: x + 9 = 23',o:['x = 14','x = 32','x = 15','x = 13'],e:'Undo +9 by subtracting 9 from both sides: 23 − 9 = 14.'},
+{s:'A',t:'mc',q:'Solve: x − 7 = 12',o:['x = 19','x = 5','x = 17','x = 21'],e:'Undo −7 by adding 7 to both sides: 12 + 7 = 19.'},
+{s:'A',t:'mc',q:'Solve: 6x = 54',o:['x = 9','x = 48','x = 8','x = 324'],e:'6x means 6 × x. Divide both sides by 6: 54 ÷ 6 = 9.'},
+{s:'A',t:'mc',q:'Solve: x ÷ 4 = 7',o:['x = 28','x = 3','x = 11','x = 24'],e:'Undo ÷ 4 by multiplying both sides by 4: 7 × 4 = 28.'},
+{s:'A',t:'mc',q:'Solve: 2x + 5 = 19',o:['x = 7','x = 14','x = 12','x = 17'],e:'Subtract 5: 2x = 14. Then divide by 2: x = 7.'},
+{s:'A',t:'mc',q:'Solve: 3x − 4 = 20',o:['x = 8','x = 16','x = 24','x = 7'],e:'Add 4: 3x = 24. Then divide by 3: x = 8.'},
+{s:'A',t:'mc',q:'Solve: 5x + 3 = 3x + 11',o:['x = 4','x = 8','x = 2','x = 7'],e:'Subtract 3x from both sides: 2x + 3 = 11. Subtract 3: 2x = 8. Divide by 2: x = 4.'},
+{s:'A',t:'mc',q:'Solve: 7x − 2 = 4x + 10',o:['x = 4','x = 12','x = 3','x = 6'],e:'Subtract 4x: 3x − 2 = 10. Add 2: 3x = 12. Divide by 3: x = 4.'},
+{s:'A',t:'mc',q:'Solve: x/3 + 2 = 6',o:['x = 12','x = 4','x = 24','x = 10'],e:'Subtract 2: x/3 = 4. Multiply both sides by 3: x = 12.'},
+{s:'A',t:'mc',q:'Solve: 4(x + 2) = 28',o:['x = 5','x = 7','x = 9','x = 6'],e:'Divide both sides by 4: x + 2 = 7. Subtract 2: x = 5.'},
+{s:'A',t:'mc',q:'Solve: 2(x − 3) = 10',o:['x = 8','x = 2','x = 13','x = 5'],e:'Divide both sides by 2: x − 3 = 5. Add 3: x = 8.'},
+{s:'A',t:'mc',q:'Solve: 0.5x = 12',o:['x = 24','x = 6','x = 12.5','x = 18'],e:'0.5 is half, so x is double 12. Divide by 0.5 (or multiply by 2): x = 24.'},
+{s:'A',t:'mc',q:'Solve: x + 3.4 = 9.1',o:['x = 5.7','x = 12.5','x = 6.7','x = 5.3'],e:'Subtract 3.4 from both sides: 9.1 − 3.4 = 5.7.'},
+{s:'A',t:'mc',q:'Solve: (2/3)x = 8',o:['x = 12','x = 5⅓','x = 24','x = 10'],e:'Multiply both sides by 3/2 (the reciprocal): 8 × 3/2 = 12.'},
+{s:'A',t:'mc',q:'Solve: 3x + 7 = 2x + 15',o:['x = 8','x = 22','x = 4','x = 12'],e:'Subtract 2x: x + 7 = 15. Subtract 7: x = 8.'},
+{s:'A',t:'fill',q:'Fill in the gap: 5x = 45, so x = ___',a:['9'],e:'Divide both sides by 5: 45 ÷ 5 = 9.'},
+{s:'A',t:'fill',q:'Fill in the gap: x − 12 = 30, so x = ___',a:['42'],e:'Add 12 to both sides: 30 + 12 = 42.'},
+{s:'A',t:'fill',q:'Fill in the gap: 2x + 8 = 30, so x = ___',a:['11'],e:'Subtract 8: 2x = 22. Divide by 2: x = 11.'},
+{s:'A',t:'fill',q:'Fill in the gap: 9x − 5 = 40, so x = ___',a:['5'],e:'Add 5: 9x = 45. Divide by 9: x = 5.'},
+{s:'A',t:'mc',q:'Santa buys 4 candy canes at x dollars each and a $3 card. The total is $19, so 4x + 3 = 19. What is x?',o:['x = 4','x = 16','x = 5.5','x = 8'],e:'Subtract 3: 4x = 16. Divide by 4: x = 4. Each candy cane costs $4.'},
 
-class Program
-{
-    static void Main()
-    {
-        Console.Write("Enter a number: ");
-        int number = int.Parse(Console.ReadLine());
+/* ===== B: EQUIVALENT EXPRESSIONS ===== */
+{s:'B',t:'mc',q:'Which expression is equivalent to 3(x + 4)?',o:['3x + 12','3x + 4','x + 12','3x + 7'],e:'Distribute: multiply BOTH terms by 3. 3 × x = 3x and 3 × 4 = 12.'},
+{s:'B',t:'mc',q:'Which expression is equivalent to 5(2x − 3)?',o:['10x − 15','10x − 3','7x − 8','10x + 15'],e:'Distribute 5: 5 × 2x = 10x and 5 × 3 = 15, keeping the minus sign.'},
+{s:'B',t:'mc',q:'Simplify: 4x + 7x',o:['11x','11x²','28x','11'],e:'These are like terms. Add the coefficients: 4 + 7 = 11, and the variable stays x.'},
+{s:'B',t:'mc',q:'Simplify: 6x + 2x − x',o:['7x','9x','8x','3x'],e:'6 + 2 − 1 = 7, so the answer is 7x. Remember −x means −1x.'},
+{s:'B',t:'mc',q:'Which expression is NOT equivalent to 2x + 6?',o:['2(x + 6)','2(x + 3)','x + x + 6','6 + 2x'],e:'2(x + 6) = 2x + 12, not 2x + 6. The other three all simplify to 2x + 6.'},
+{s:'B',t:'fill',q:'Fill in the gap: 7(x + 2) = 7x + ___',a:['14'],e:'Distribute: 7 × 2 = 14.'},
+{s:'B',t:'fill',q:'Fill in the gap: 12x + 18 = 6(___ + 3)',a:['2x'],e:'Factor out 6: 12x ÷ 6 = 2x and 18 ÷ 6 = 3.'},
+{s:'B',t:'mc',q:'Simplify: 3(x + 2) + 2x',o:['5x + 6','5x + 2','6x + 2','5x² + 6'],e:'Distribute first: 3x + 6 + 2x. Then combine like terms: 5x + 6.'},
+{s:'B',t:'mc',q:'Which expression is equivalent to 8x − 12?',o:['4(2x − 3)','4(2x − 12)','8(x − 12)','2(4x − 12)'],e:'Factor out 4: 8x ÷ 4 = 2x and 12 ÷ 4 = 3, giving 4(2x − 3).'},
+{s:'B',t:'mc',q:'Simplify: 2x + 3y + 5x − y',o:['7x + 2y','7x + 4y','7x + 3y','10xy'],e:'Combine x terms: 2x + 5x = 7x. Combine y terms: 3y − y = 2y.'},
+{s:'B',t:'mc',q:'Which expression is equivalent to x · x · x?',o:['x³','3x','x²','3ˣ'],e:'Multiplying x by itself 3 times is written x³. (3x would mean x + x + x.)'},
+{s:'B',t:'fill',q:'Fill in the gap: 2x + 2x + 2x = ___x',a:['6'],e:'Add the coefficients: 2 + 2 + 2 = 6, so 6x.'},
+{s:'B',t:'mc',q:'Which expression is equivalent to ½(10x + 6)?',o:['5x + 3','5x + 6','10x + 3','5x + 12'],e:'Half of 10x is 5x and half of 6 is 3. Halve BOTH terms.'},
+{s:'B',t:'fill',q:'Fill in the gap: 4(3 + x) = 12 + ___',a:['4x'],e:'Distribute: 4 × x = 4x.'},
+{s:'B',t:'mc',q:'Michelle wrote 3(x + 5) = 3x + 5. What went wrong?',o:['She did not multiply the 5 by 3','She should have added 3 to the 5','She should have squared the x','She should have subtracted 3 from x'],e:'The 3 multiplies everything in the bracket: 3(x + 5) = 3x + 15.'},
 
-        number = Math.Abs(number);   // ignore the sign
-        int sum = 0;
-
-        while (number > 0)
-        {
-            sum += number % 10;      // add the last digit
-            number /= 10;            // remove the last digit
-        }
-
-        Console.WriteLine("Sum of digits: " + sum);
-    }
-}`,
- py:`number = int(input("Enter a number: "))
-
-number = abs(number)   # ignore the sign
-total = 0
-
-while number > 0:
-    total += number % 10   # add the last digit
-    number //= 10          # remove the last digit
-
-print("Sum of digits:", total)`,
- prompt:"Enter a number: ",
- run:s=>{const n=parseInt(s,10);if(isNaN(n))return null;let a=Math.abs(n),t=0;while(a>0){t+=a%10;a=Math.floor(a/10)}return "Sum of digits: "+t}
-},
-{
- id:2,title:"Question 2: Check if a number is a palindrome",
- task:"A number is a palindrome if it stays the same when its digits are reversed (5, 44, 171, 4884 are; 43, 194, 4773 are not). Write a program which takes a positive integer and returns whether or not it is a palindrome.",
- examples:["44 → palindrome","171 → palindrome","194 → not a palindrome"],
- tests:["12321","123421"],
- hints:[
-  ["Hint: Remainder and division","Build the reversed number digit by digit: reversed = reversed * 10 + number % 10, then number = number / 10. Keep a copy of the original number so you can compare at the end."]
- ],
- how:["Read the positive integer and store a copy in original.","Start reversed at 0.","While number is greater than 0: reversed = reversed * 10 + number % 10, then number = number / 10.","If original equals reversed, it is a palindrome. Otherwise it is not."],
- cs:`using System;
-
-class Program
-{
-    static void Main()
-    {
-        Console.Write("Enter a positive integer: ");
-        int number = int.Parse(Console.ReadLine());
-
-        int original = number;       // keep a copy to compare later
-        int reversed = 0;
-
-        while (number > 0)
-        {
-            reversed = reversed * 10 + number % 10;
-            number /= 10;
-        }
-
-        if (original == reversed)
-            Console.WriteLine(original + " is a palindrome");
-        else
-            Console.WriteLine(original + " is not a palindrome");
-    }
-}`,
- py:`number = int(input("Enter a positive integer: "))
-
-original = number      # keep a copy to compare later
-reversed_num = 0
-
-while number > 0:
-    reversed_num = reversed_num * 10 + number % 10
-    number //= 10
-
-if original == reversed_num:
-    print(original, "is a palindrome")
-else:
-    print(original, "is not a palindrome")`,
- prompt:"Enter a positive integer: ",
- run:s=>{const n=parseInt(s,10);if(isNaN(n)||n<0)return null;let a=n,r=0;while(a>0){r=r*10+a%10;a=Math.floor(a/10)}return n+(n===r?" is a palindrome":" is not a palindrome")}
-},
-{
- id:3,title:"Question 3: Reverse the words in a sentence",
- task:"Write a program that asks the user for a sentence, then returns the sentence with the words in reverse order.",
- examples:["you're just as sane as I am → am I as sane as just you're"],
- tests:["fame is a fickle friend","are you as clever as I am"],
- hints:[
-  ["Hint: Splitting the sentence","Split the sentence at each space to get an array of words, reverse the array, then join the words back together with a space between them."]
- ],
- how:["Read the sentence from the user.","Split it into words at the spaces (ignoring empty entries from double spaces).","Reverse the order of the words.","Join them back into one string with single spaces and print it."],
- cs:`using System;
-
-class Program
-{
-    static void Main()
-    {
-        Console.Write("Enter a sentence: ");
-        string sentence = Console.ReadLine();
-
-        string[] words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        Array.Reverse(words);
-
-        Console.WriteLine("Reversed: " + string.Join(" ", words));
-    }
-}`,
- py:`sentence = input("Enter a sentence: ")
-
-words = sentence.split()      # split on spaces
-words.reverse()               # reverse the order
-
-print("Reversed:", " ".join(words))`,
- prompt:"Enter a sentence: ",
- run:s=>{const w=s.split(" ").filter(x=>x);if(!w.length)return null;return "Reversed: "+w.reverse().join(" ")}
-}
+/* ===== C: EQUIVALENT EQUATIONS ===== */
+{s:'C',t:'mc',q:'Which equation is equivalent to x + 5 = 12?',o:['x + 8 = 15','x − 5 = 12','x + 3 = 7','5x = 12'],e:'Adding 3 to both sides gives x + 8 = 15. Both equations have the solution x = 7.'},
+{s:'C',t:'mc',q:'Which equation has the same solution as 2x = 10?',o:['x + 1 = 6','x + 1 = 11','x − 1 = 6','x + 5 = 15'],e:'2x = 10 gives x = 5. And x + 1 = 6 also gives x = 5.'},
+{s:'C',t:'mc',q:'Which equation is equivalent to 3x − 6 = 12?',o:['x − 2 = 4','x − 6 = 4','x − 2 = 12','3x = 6'],e:'Divide every term by 3: x − 2 = 4. Both have the solution x = 6.'},
+{s:'C',t:'fill',q:'Fill in the gap: Multiply both sides of x/2 = 6 by 2. The new equation is x = ___',a:['12'],e:'6 × 2 = 12, so x = 12.'},
+{s:'C',t:'fill',q:'Fill in the gap: Divide 5x + 10 = 35 by 5 to get x + ___ = 7',a:['2'],e:'10 ÷ 5 = 2 and 35 ÷ 5 = 7, so x + 2 = 7.'},
+{s:'C',t:'mc',q:'Which pair of equations are equivalent?',o:['x + 4 = 9 and x = 5','x + 4 = 9 and x = 13','2x = 8 and x = 16','x − 3 = 7 and x = 4'],e:'x + 4 = 9 gives x = 5, so it matches x = 5. The other pairs have different solutions.'},
+{s:'C',t:'mc',q:'Which equation is NOT equivalent to 4x = 20?',o:['x + 4 = 20','x = 5','8x = 40','2x = 10'],e:'4x = 20 gives x = 5. But x + 4 = 20 gives x = 16, so it is not equivalent.'},
+{s:'C',t:'mc',q:'Subtract 4 from both sides of 2x + 4 = 14. What equation do you get?',o:['2x = 10','2x = 18','x = 10','2x = 14'],e:'14 − 4 = 10, and 4 − 4 = 0 on the left, leaving 2x = 10.'},
+{s:'C',t:'fill',q:'Fill in the gap: Add 8 to both sides of x − 8 = 5. The new equation is x = ___',a:['13'],e:'5 + 8 = 13.'},
+{s:'C',t:'mc',q:'Which equation is equivalent to 2x + 6 = 14?',o:['x + 3 = 7','x + 6 = 7','x + 3 = 14','x + 6 = 14'],e:'Divide EVERY term by 2: x + 3 = 7. Both have the solution x = 4.'},
+{s:'C',t:'mc',q:'Which equation is equivalent to 4x = 3x + 9?',o:['x = 9','x = 3','x = 12','x = 36'],e:'Subtract 3x from both sides: 4x − 3x = 9, so x = 9.'},
+{s:'C',t:'mc',q:'Which step keeps 3x + 2 = 11 equivalent?',o:['Subtract 2 from both sides','Subtract 2 from the left side only','Add 2 to the left and subtract 2 from the right','Divide only the 3x by 3'],e:'An equation stays balanced only if you do the SAME thing to BOTH sides: 3x = 9.'},
+{s:'C',t:'fill',q:'Fill in the gap: 6x = 30 is equivalent to 3x = ___',a:['15'],e:'Divide both sides by 2: 30 ÷ 2 = 15.'},
+{s:'C',t:'fill',q:'Fill in the gap: 2(x + 1) = 12 is equivalent to x + 1 = ___',a:['6'],e:'Divide both sides by 2: 12 ÷ 2 = 6.'},
+{s:'C',t:'mc',q:'Which equation is equivalent to x/3 + 1 = 5?',o:['x/3 = 4','x/3 = 6','x = 4','x + 1 = 15'],e:'Subtract 1 from both sides: x/3 = 4. (Then x = 12.)'}
 ];
 
-const nav=document.getElementById("nav"),main=document.getElementById("main");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function consoleBlock(q,val){
- const r=q.run(val);
- return `<span class="t">Console output</span>${esc(q.prompt)}<span class="in">${esc(val)}</span>\n<span class="out">${r===null?"Invalid input. Please try again.":esc(r)}</span>`;
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/^x=/,'');
+
+let idx=0, score=0, locked=false, missed=[], secScore={A:0,B:0,C:0};
+
+/* snow + lights */
+(function(){
+  const L=$('lights'); for(let i=0;i<Math.ceil(innerWidth/38);i++){L.appendChild(Object.assign(document.createElement('div'),{className:'bulb'}))}
+  const c=$('snow'),x=c.getContext('2d');let f=[];
+  function size(){c.width=innerWidth;c.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(let i=0;i<90;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*2});
+  (function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;p.x+=Math.sin(p.y/40+p.d)*.5;
+      if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}});requestAnimationFrame(draw)})();
+})();
+
+$('startBtn').onclick=()=>{$('start').classList.add('hidden');$('quiz').classList.remove('hidden');show()};
+
+function show(){
+  locked=false;const q=Q[idx];
+  $('secName').textContent=SEC[q.s];
+  $('scoreLive').textContent='⭐ '+score;
+  $('bar').style.width=(idx/Q.length*100)+'%';
+  $('qnum').textContent='Question '+(idx+1)+' of '+Q.length;
+  $('qtext').textContent=q.q;
+  $('fb').className='fb';$('fb').innerHTML='';
+  $('nextBtn').disabled=true;
+  $('nextBtn').textContent= idx===Q.length-1 ? 'See my results 🎄' : 'Next 🎁';
+  const A=$('answerArea');A.innerHTML='';
+  if(q.t==='mc'){
+    const wrap=document.createElement('div');wrap.className='opts';
+    const correct=q.o[0];
+    shuffle(q.o).forEach((o,i)=>{
+      const b=document.createElement('button');b.className='opt';
+      b.innerHTML='<span class="l">'+'ABCD'[i]+'</span><span></span>';
+      b.lastChild.textContent=o;b.onclick=()=>pick(b,o===correct,correct);wrap.appendChild(b)});
+    A.appendChild(wrap);
+  }else{
+    A.innerHTML='<div class="fill"><input id="inp" autocomplete="off" placeholder="Type your answer"><button class="btn" id="chk">Check ✔</button></div><div class="hint">Type only the missing part (for example 12 or 3x).</div>';
+    const inp=$('inp');inp.focus();
+    $('chk').onclick=checkFill;inp.onkeydown=e=>{if(e.key==='Enter')checkFill()};
+  }
 }
-Q.forEach((q,i)=>{
- const b=document.createElement("button");b.textContent="Question "+q.id;b.onclick=()=>show(i);nav.appendChild(b);
- const s=document.createElement("section");s.id="s"+i;
- s.innerHTML=`
- <div class="card"><h2>${q.title}</h2><p>${q.task}</p><div>${q.examples.map(e=>`<span class="ex">${esc(e)}</span>`).join("")}</div></div>
- <div class="card"><h3>Hints</h3>${q.hints.map(h=>`<details><summary class="hint">${h[0]}</summary><p>${h[1]}</p></details>`).join("")}</div>
- <div class="card"><h3>How it works</h3><ol class="steps">${q.how.map(x=>`<li>${x}</li>`).join("")}</ol></div>
- <div class="card"><h3>Solution code</h3>
-  <div class="tabs"><button class="on" data-l="cs">C#</button><button data-l="py">Python</button></div>
-  <pre></pre><button class="copy">Copy code</button></div>
- <div class="card"><h3>Test results (for your screenshot)</h3>
-  <p class="note">These are the exact test values from the question. Use the same code in your own editor and screenshot your own program running, as the task asks.</p>
-  ${q.tests.map(t=>`<div class="console">${consoleBlock(q,t)}</div>`).join("")}</div>
- <div class="card"><h3>Try your own input</h3><div class="row"><input type="text" placeholder="Type an input"><button class="run">Run</button></div><div class="console" style="display:none"></div></div>`;
- main.appendChild(s);
- let lang="cs";const pre=s.querySelector("pre");
- const draw=()=>pre.textContent=q[lang];draw();
- s.querySelectorAll(".tabs button").forEach(bt=>bt.onclick=()=>{lang=bt.dataset.l;s.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===bt));draw()});
- s.querySelector(".copy").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(q[lang]);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy code",1200)};
- const inp=s.querySelector("input"),out=s.querySelectorAll(".console");const last=out[out.length-1];
- const go=()=>{last.style.display="block";last.innerHTML=consoleBlock(q,inp.value)};
- s.querySelector(".run").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
-});
-function show(i){document.querySelectorAll("section").forEach((x,j)=>x.classList.toggle("on",i===j));[...nav.children].forEach((x,j)=>x.classList.toggle("on",i===j));window.scrollTo(0,0)}
-show(0);
+function pick(btn,ok,correct){
+  if(locked)return;locked=true;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.lastChild.textContent===correct)b.classList.add('right')});
+  if(!ok)btn.classList.add('wrong');
+  done(ok,correct);
+}
+function checkFill(){
+  if(locked)return;const q=Q[idx],inp=$('inp');
+  if(!inp.value.trim()){inp.focus();return}
+  locked=true;const ok=q.a.map(norm).includes(norm(inp.value));
+  inp.classList.add(ok?'right':'wrong');inp.disabled=true;$('chk').disabled=true;
+  done(ok,q.a[0],inp.value);
+}
+function done(ok,correct,given){
+  const q=Q[idx];
+  if(ok){score++;secScore[q.s]++;burst()}else missed.push({q:q.q,correct,given,e:q.e});
+  $('scoreLive').textContent='⭐ '+score;
+  const fb=$('fb');fb.className='fb show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>🎉 Ho ho ho, correct!</b><br>':'<b>🎄 Not quite. The answer is '+correct+'.</b><br>')+q.e;
+  $('nextBtn').disabled=false;$('nextBtn').focus();
+}
+$('nextBtn').onclick=()=>{idx++;idx<Q.length?show():finish()};
+
+function burst(){
+  const e=['🎁','⭐','❄️','🔔','🎄'][Math.floor(Math.random()*5)];
+  for(let i=0;i<6;i++){const s=document.createElement('div');s.textContent=e;
+    s.style.cssText='position:fixed;z-index:50;pointer-events:none;font-size:28px;left:'+(30+Math.random()*40)+'vw;top:55vh;transition:all 1s ease-out;opacity:1';
+    document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translate('+((Math.random()-.5)*200)+'px,'+(-120-Math.random()*120)+'px) rotate('+(Math.random()*360)+'deg)';s.style.opacity=0});
+    setTimeout(()=>s.remove(),1100)}
+}
+function finish(){
+  $('quiz').classList.add('hidden');const r=$('result');r.classList.remove('hidden');
+  const p=Math.round(score/Q.length*100);
+  const stars=p>=90?'⭐⭐⭐⭐⭐':p>=75?'⭐⭐⭐⭐':p>=60?'⭐⭐⭐':p>=40?'⭐⭐':'⭐';
+  const msg=p>=90?"Santa's Head Elf! Amazing work, Michelle!":p>=75?'Great job, Michelle! Nearly perfect.':p>=60?'Good effort! Review the missed ones below.':'Keep practising! Every elf learns step by step.';
+  const tot={A:20,B:15,C:15};
+  r.innerHTML='<div class="big">🎅</div><h2>Merry Math-mas, Michelle!</h2><div class="stars">'+stars+'</div>'+
+   '<div class="pct">'+score+' / '+Q.length+' ('+p+'%)</div><p style="font-size:19px;font-weight:700">'+msg+'</p>'+
+   '<div class="breakdown">'+['A','B','C'].map(k=>'<div class="bd">'+SEC[k]+'<b>'+secScore[k]+' / '+tot[k]+'</b></div>').join('')+'</div>'+
+   (missed.length?'<div class="review"><h3>🎄 Let\'s review these ones</h3>'+missed.map(m=>'<div class="rv"><b>'+m.q+'</b><small>Correct answer: '+m.correct+(m.given?' (you typed '+m.given.replace(/</g,'&lt;')+')':'')+'<br>'+m.e+'</small></div>').join('')+'</div>':'<p style="font-size:22px">🎁 Perfect score! Not a single mistake!</p>')+
+   '<p style="margin-top:20px"><button class="btn" onclick="location.reload()">Play again 🔔</button></p>';
+  scrollTo({top:0,behavior:'smooth'});
+}
 </script>
 </body>
 </html>
